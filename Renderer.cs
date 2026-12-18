@@ -54,6 +54,7 @@ public static class Renderer
         Player player = game.Player;
         return "HP " + player.Health + "/" + Player.MaxHealth +
                " | Атака " + player.Attack +
+               " | Броня " + player.Armor +
                " | Золото " + player.Gold +
                " | Ход " + game.Turn;
     }
@@ -70,6 +71,9 @@ public static class Renderer
 
         if (player.Weapon != null)
             text += "\nВ руках: " + player.Weapon.Name;
+
+        if (player.Shield != null)
+            text += "\nНадето: " + player.Shield.Name;
 
         return text;
     }

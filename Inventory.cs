@@ -45,7 +45,7 @@ public class Inventory
         return removed;
     }
 
-    // Есть ли в сумке предмет такого вида (Item.Potion, Item.Weapon или Item.Key).
+    // Есть ли в сумке предмет такого вида (Item.Potion, Item.Weapon, Item.Key или Item.Armor).
     public bool Has(string kind)
     {
         for (int i = 0; i < Count; i++)

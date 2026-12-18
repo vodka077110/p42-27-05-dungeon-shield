@@ -165,7 +165,7 @@ y = 9   ##########
 | Задача | Какие файлы изменили | Что добавили: класс, метод, свойство, строка |
 |---|---|---|
 | 1. Ловушка | `GameMap.cs`, `Levels.cs`, `Actions.cs` | `GameMap`: константы `TrapTile = '^'` и `TrapDamage = 3`, метод `IsTrap(x, y)` (сделан как `IsShop`). `Levels.MapRows`: в строке y = 5 на клетке (1, 5) поставлен `^`. `Actions.Move`: после шага, если клетка — ловушка, `player.TakeDamage(GameMap.TrapDamage)` и к сообщению « Ловушка! -3 HP.». Урон только при шаге, поэтому если стоять на ловушке, урона нет |
-| 2. Щит | | |
+| 2. Щит | `Item.cs`, `Catalog.cs`, `Levels.cs`, `Player.cs`, `Actions.cs`, `Renderer.cs`, `Inventory.cs` (комментарий) | `Item`: новый вид `Armor = "броня"` (как `Weapon`). `Catalog`: метод `Shield()` — «Щит», броня, сила 2, цена 10 (как `Sword`). `Levels.CreateGoods`: `Catalog.Shield()` — товар номер 3. `Player`: свойство `Shield` (как `Weapon`), свойство `Armor` (сила щита или 0, как `Attack`), метод `Wear(armor)` (как `Equip`). `Actions.UseItem`: ветка `Item.Armor` — щит из сумки надевается, старый щит возвращается в сумку, сообщение «Вы надели: Щит. Броня: 2.»; оружие не трогается. `Renderer.Status`: после атаки `" \| Броня " + player.Armor`; `Renderer.BagText`: строка «Надето: Щит» |
 | 3. Броня защищает | | |
 
 ## Как выполнить
